@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пиксельный ретро-интерфейс</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            image-rendering: pixelated;
+        }
+        
+        body {
+            font-family: 'Press Start 2P', cursive;
+            background-color: #0a0a12;
+            color: #00cc00;
+            line-height: 1.6;
+            padding: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+            border: 4px double #00cc00;
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.3);
+            min-height: 100vh;
+            font-size: 12px;
+        }
+        
+        .header-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .main-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            align-items: start;
+            margin-bottom: 30px;
+        }
+        
+        .grid-item {
+            border: 3px solid #00cc00;
+            padding: 20px;
+            background: linear-gradient(145deg, #001100, #002200);
+            box-shadow: 5px 5px 0 #003300;
+            transition: all 0.3s ease;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .grid-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 8px 8px 0 #004400;
+        }
+        
+        .images-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .image-box {
+            border: 3px solid #00cc00;
+            padding: 15px;
+            background: linear-gradient(145deg, #001100, #002200);
+            box-shadow: 5px 5px 0 #003300;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .image-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 8px 8px 0 #004400;
+        }
+        
+        .image-box img {
+            width: 100%;
+            max-width: 220px;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+            margin: 0 auto;
+            transition: all 0.3s ease;
+            border: 2px solid #00cc00;
+        }
+        
+        .image-box img:hover {
+            transform: scale(1.05);
+            filter: brightness(1.2);
+        }
+        
+        h1#id_h1 {
+            font-size: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 3px 3px 0 #003300, 0 0 15px #00ff00;
+            margin-bottom: 15px;
+            padding: 20px;
+            border: 3px solid #00cc00;
+            background: linear-gradient(145deg, #001a00, #003300);
+            transition: all 0.4s ease;
+            line-height: 1.4;
+        }
+        
+        h1#id_h1:hover {
+            font-size: 22px;
+            color: #00ff00;
+            text-shadow: 4px 4px 0 #003300, 0 0 20px #00ff00;
+            transform: scale(1.02);
+        }
+        
+        h2#id_h2 {
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 0 #003300;
+            padding: 15px;
+            border: 2px dotted #00cc00;
+            background: linear-gradient(145deg, #001500, #002500);
+            text-align: center;
+            margin: 20px 0;
+            line-height: 1.4;
+        }
+        
+        .form-box {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+        }
+        
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            width: 100%;
+        }
+        
+        button {
+            padding: 12px 20px;
+            font-family: 'Press Start 2P', cursive;
+            font-weight: normal;
+            font-size: 10px;
+            background: linear-gradient(145deg, #003300, #002200);
+            color: #00cc00;
+            border: 2px solid #00cc00;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            line-height: 1.4;
+        }
+        
+        button:hover {
+            background: linear-gradient(145deg, #004400, #003300);
+            color: #00ff00;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 0, 0.3);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        button::before {
+            content: '>';
+            position: absolute;
+            left: 10px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        button:hover::before {
+            opacity: 1;
+        }
+        
+        .link-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        a#l1 {
+            color: #00ff00;
+            text-decoration: none;
+            font-weight: normal;
+            font-size: 12px;
+            padding: 15px 30px;
+            border: 2px solid #00cc00;
+            background: linear-gradient(145deg, #003300, #002200);
+            transition: all 0.3s ease;
+            text-align: center;
+            display: block;
+            width: 100%;
+            line-height: 1.4;
+        }
+        
+        a#l1:hover {
+            color: #ffffff;
+            background: linear-gradient(145deg, #004400, #003300);
+            text-shadow: 0 0 10px #00ff00;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 0, 0.3);
+        }
+        
+        .pixel-corner {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background-color: #00cc00;
+            z-index: 10;
+        }
+        
+        .top-left { top: -6px; left: -6px; }
+        .top-right { top: -6px; right: -6px; }
+        .bottom-left { bottom: -6px; left: -6px; }
+        .bottom-right { bottom: -6px; right: -6px; }
+        
+        .container {
+            position: relative;
+            margin: 20px 0;
+        }
+        
+        .section-title {
+            font-size: 14px;
+            color: #00ff00;
+            margin-bottom: 15px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.4;
+        }
+        
+        #main-line {
+            height: 4px;
+            background-color: #00cc00;
+            border: none;
+            margin: 20px 0;
+            box-shadow: 0 2px 0 #003300;
+            transition: background-color 0.3s ease;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                font-size: 10px;
+                padding: 20px;
+            }
+            
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .images-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1#id_h1 {
+                font-size: 16px;
+            }
+            
+            h2#id_h2 {
+                font-size: 14px;
+            }
+            
+            button {
+                font-size: 8px;
+                padding: 10px 15px;
+            }
+            
+            a#l1 {
+                font-size: 10px;
+                padding: 12px 20px;
+            }
+            
+            .section-title {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="pixel-corner top-left"></div>
+        <div class="pixel-corner top-right"></div>
+        <div class="pixel-corner bottom-left"></div>
+        <div class="pixel-corner bottom-right"></div>
+        
+        <div class="header-section">
+            <h1 id="id_h1">Обращение к объектам документа и браузера</h1>
+        </div>
+
+        <hr id="main-line">
+
+        <h2 id="id_h2">Форма с кнопками</h2>
+
+        <div class="main-grid">
+            <div class="grid-item">
+                <div class="section-title">Изображение 1</div>
+                <div class="image-box">
+                    <img id="im1" src="https://t4.ftcdn.net/jpg/01/76/88/95/360_F_176889575_GHK8ssEBpMOQ7XRNZZVoDOpJKAvqd6vk.jpg" alt="Art1">
+                </div>
+            </div>
+            
+            <div class="grid-item">
+                <div class="section-title">Изображение 2</div>
+                <div class="image-box">
+                    <img id="im2" src="https://skitalets.ru/upload/iblock/771/77121c445945943d2c7ab7f40f8d8ac7.png" alt="Art2">
+                </div>
+            </div>
+            
+            <div class="grid-item">
+                <div class="section-title">Управление</div>
+                <div class="form-box" id="fl">
+                    <div class="buttons-grid">
+                        <button id="bu1">Страница</button>
+                        <button id="bu2">Даты</button>
+                        <button id="bu3">Линия</button>
+                        <button id="bu4">Рисунок</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid-item">
+                <div class="section-title">Ссылка</div>
+                <div class="link-box">
+                    <a href="https://developer.mozilla.org/ru/docs/Web/API/Document" id="l1" target="_blank">Документация MDN</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const h1 = document.getElementById('id_h1');
+        const h2 = document.getElementById('id_h2');
+        const im1 = document.getElementById('im1');
+        const im2 = document.getElementById('im2');
+        const form = document.getElementById('fl');
+        const link = document.getElementById('l1');
+        const btnPage = document.getElementById('bu1');
+        const btnDate = document.getElementById('bu2');
+        const btnLine = document.getElementById('bu3');
+        const btnImage = document.getElementById('bu4');
+        const mainLine = document.getElementById('main-line');
+        
+        let imagesEnlarged = false;
+        
+        function getAllObjectsInfo() {
+            let mes = "";
+            for (let i = 0; i < document.all.length; i++) {
+                mes += i + " tagName=" + document.all[i].tagName + " id=" + document.all[i].id + "\n";
+            }
+            return mes;
+        }
+        
+        btnPage.addEventListener('click', function() {
+            const objectsInfo = getAllObjectsInfo();
+            alert("Информация об объектах документа:\n\n" + objectsInfo);
+        });
+        
+        btnDate.addEventListener('click', function() {
+            const now = new Date();
+            const newYear = new Date(now.getFullYear() + 1, 0, 1);
+            const daysUntilNewYear = Math.ceil((newYear - now) / (1000 * 60 * 60 * 24));
+            
+            alert(`Текущая дата и время: ${now.toLocaleString()}\n\nДо нового года осталось: ${daysUntilNewYear} дней`);
+        });
+        
+        btnLine.addEventListener('click', function() {
+            const colors = ['#800080', '#FFFFFF', '#FFA500', '#00FFFF', '#FFFF00', '#FF0000'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            mainLine.style.backgroundColor = randomColor;
+            mainLine.style.boxShadow = `0 2px 0 ${randomColor}33, 0 0 10px ${randomColor}`;
+            
+            alert(`Цвет линии изменен на: ${randomColor}`);
+        });
+        
+        btnImage.addEventListener('click', function() {
+            const images = [im1, im2];
+            
+            if (!imagesEnlarged) {
+                images.forEach(img => {
+                    img.style.transform = 'scale(1.3)';
+                    img.style.transition = 'transform 0.5s ease';
+                });
+                imagesEnlarged = true;
+                alert("Размер изображений увеличен!");
+            } else {
+                images.forEach(img => {
+                    img.style.transform = 'scale(1)';
+                });
+                imagesEnlarged = false;
+                alert("Размер изображений возвращен к исходному!");
+            }
+        });
+        
+        [im1, im2].forEach(img => {
+            img.addEventListener('mouseover', function() {
+                this.style.filter = 'brightness(1.3) contrast(1.1)';
+            });
+            
+            img.addEventListener('mouseout', function() {
+                this.style.filter = 'brightness(1) contrast(1)';
+            });
+        });
+    </script>
+</body>
+</html>
